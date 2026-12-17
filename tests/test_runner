@@ -1,0 +1,25 @@
+// This is a basic test runner for the inmemory-columnar-db-engine.
+// It runs all unit and integration tests.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "include/error.h"
+#include "include/columnar_db.h"
+#include "src/columnar_db.c"
+#include "src/types.c"
+#include "src/error.c"
+#include "src/memory.c"
+#include "src/dictionary.c"
+
+int main(int argc, char *argv[]) {
+    // Run unit tests
+    printf("Running unit tests:\n");
+    system("make check");
+
+    // Run integration tests
+    printf("Running integration tests:\n");
+    system("./integration_tests");
+
+    return 0;
+}
